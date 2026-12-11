@@ -50,6 +50,11 @@ Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa 
 ### Atividade recente
 
 <!--START_SECTION:activity-->
+1. 💪 Opened PR [#3](https://github.com/Victor-Novais/Portfolio-Victor-Novais/pull/3) in [Victor-Novais/Portfolio-Victor-Novais](https://github.com/Victor-Novais/Portfolio-Victor-Novais)
+2. 🎉 Merged PR [#2](https://github.com/Victor-Novais/Portfolio-Victor-Novais/pull/2) in [Victor-Novais/Portfolio-Victor-Novais](https://github.com/Victor-Novais/Portfolio-Victor-Novais)
+3. 💪 Opened PR [#2](https://github.com/Victor-Novais/Portfolio-Victor-Novais/pull/2) in [Victor-Novais/Portfolio-Victor-Novais](https://github.com/Victor-Novais/Portfolio-Victor-Novais)
+4. 🎉 Merged PR [#1](https://github.com/Victor-Novais/Portfolio-Victor-Novais/pull/1) in [Victor-Novais/Portfolio-Victor-Novais](https://github.com/Victor-Novais/Portfolio-Victor-Novais)
+5. 💪 Opened PR [#1](https://github.com/Victor-Novais/Portfolio-Victor-Novais/pull/1) in [Victor-Novais/Portfolio-Victor-Novais](https://github.com/Victor-Novais/Portfolio-Victor-Novais)
 <!--END_SECTION:activity-->
 
 <br>
