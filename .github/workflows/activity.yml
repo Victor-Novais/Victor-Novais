@@ -4,6 +4,9 @@ name: Recent activity
 on:
   schedule: [{ cron: "0 */6 * * *" }]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/activity.yml", "build/generate_readme.py"]
 permissions:
   contents: write
 concurrency: { group: profile-commits, cancel-in-progress: false }

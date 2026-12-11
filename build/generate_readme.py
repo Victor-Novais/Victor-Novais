@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 
 from common import ROOT
-from generate_assets import LINKS, REPOS
+from generate_assets import LINKS
 
 RAW = "https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main"
 GH = "https://github.com/Victor-Novais"
@@ -19,12 +19,23 @@ LINK_URLS = {
     "linkedin": "https://www.linkedin.com/in/victor-novais-/",
     "email": "mailto:dev.victornovais@gmail.com",
 }
-STACK = [  # (label pt, label en, skillicons ids, alt)
-    ("LINGUAGENS", "LANGUAGES", "ts,js,java,cs", "TypeScript, JavaScript, Java, C#"),
-    ("FRONT-END", "FRONT END", "react,angular,vite,tailwind,html,css", "React, Angular, Vite, Tailwind, HTML, CSS"),
-    ("BACK-END", "BACK END", "nodejs,nestjs,dotnet", "Node.js, NestJS, .NET"),
-    ("DADOS & FERRAMENTAS", "DATA & TOOLS", "postgres,prisma,supabase,docker,git,linux,figma,vercel",
-     "PostgreSQL, Prisma, Supabase, Docker, Git, Linux, Figma, Vercel"),
+STACK = [  # (label pt, label en, skillicons ids, alt, extra libs)
+    ("Linguagens", "Languages", "java,ts,js,cs,html,css",
+     "Java, TypeScript, JavaScript, C#, HTML, CSS", ""),
+    ("Back-end", "Back end", "spring,nodejs,nestjs,express,dotnet",
+     "Spring Boot, Node.js, NestJS, Express, .NET",
+     "Spring Security · Spring Data JPA · Lombok · JWT · Passport · BullMQ · OpenAPI"),
+    ("Front-end", "Front end", "react,nextjs,angular,vite,tailwind,materialui",
+     "React, Next.js, Angular, Vite, Tailwind CSS, Material UI",
+     "shadcn/ui · Radix UI · TanStack Query · React Hook Form · Zod · Framer Motion · Angular Material"),
+    ("Dados", "Data", "postgres,mongodb,redis,prisma,hibernate,supabase",
+     "PostgreSQL, MongoDB, Redis, Prisma, Hibernate, Supabase",
+     "Flyway · Knex · Mongoose"),
+    ("Testes", "Testing", "jest,vitest",
+     "Jest, Vitest", "JUnit 5 · Testcontainers · Playwright · Testing Library · Supertest"),
+    ("DevOps & ferramentas", "DevOps & tools", "docker,git,github,githubactions,maven,vscode,figma,vercel,electron",
+     "Docker, Git, GitHub, GitHub Actions, Maven, VS Code, Figma, Vercel, Electron", ""),
+    ("Sistemas", "Systems", "linux,windows,apple", "Linux, Windows, macOS", ""),
 ]
 
 T = {
@@ -37,14 +48,14 @@ T = {
 
 Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa experiência tanto para quem usa quanto para quem mantém. Minha base vem da Engenharia de Software na UCSal e da formação Full Stack da Cubos Academy.""",
         term_alt="Card estilo terminal com sistema, formação, stack, práticas e números do GitHub, atualizado todo dia",
-        h_stack="Stack", h_proj="Projetos em destaque",
-        proj_note=f'<a href="{GH}?tab=repositories">Ver todos os repositórios →</a>',
+        h_stack="Stack",
         h_contrib="Contribuições",
         iso_alt="Calendário isométrico de contribuições do último ano, com streak atual, melhor streak e média por dia",
         lang_alt="Linguagens mais usadas", habits_alt="Hábitos de código: horários e dias da semana com mais commits",
         ach="Conquistas no GitHub", ach_alt="Conquistas no GitHub",
         h_activity="Atividade recente",
-        foot="Salvador, BA",
+        foot_alt="Obrigado pela visita. Aberto a conversas sobre código, open source e novas oportunidades.",
+        top="↑ voltar ao topo", repos="Repositórios",
     ),
     "en": dict(
         file="README.en.md", sfx="-en",
@@ -55,14 +66,14 @@ Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa 
 
 I care about architecture (Clean Architecture, DDD), tested code and a good experience both for users and for whoever maintains it. My background is Software Engineering at UCSal and the Full Stack program at Cubos Academy.""",
         term_alt="Terminal-style card with OS, education, stack, practices and GitHub numbers, updated daily",
-        h_stack="Stack", h_proj="Featured projects",
-        proj_note=f'<a href="{GH}?tab=repositories">See all repositories →</a>',
+        h_stack="Stack",
         h_contrib="Contributions",
         iso_alt="Isometric contribution calendar for the last year, with current streak, best streak and daily average",
         lang_alt="Most used languages", habits_alt="Coding habits: hours and weekdays with the most commits",
         ach="GitHub achievements", ach_alt="GitHub achievements",
         h_activity="Recent activity",
-        foot="Salvador, Brazil",
+        foot_alt="Thanks for stopping by. Open to conversations about code, open source and new opportunities.",
+        top="↑ back to top", repos="Repositories",
     ),
 }
 
@@ -78,23 +89,20 @@ def pic(path: str, alt: str, width: str | None = None, height: int | None = None
 def skills(ids: str, alt: str) -> str:
     u = f"https://skillicons.dev/icons?i={ids}&theme={{t}}"
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{u.format(t="dark")}">'
-            f'<img alt="{alt}" src="{u.format(t="light")}" height="40"></picture>')
+            f'<img alt="{alt}" src="{u.format(t="light")}" height="36"></picture>')
 
 
 def build(lang: str) -> str:
     c = T[lang]
     s = c["sfx"]
-    div = pic("assets/divider-{t}.svg", "", width="100%")
     links = "\n  ".join(f'<a href="{LINK_URLS[i]}">{pic("assets/link-" + i + "-{t}.svg", label, height=34)}</a>'
                         for i, label in LINKS)
-    stack = "<table align=\"center\">\n" + "\n".join(
-        f'  <tr><td align="right"><sub><b>{pt if lang == "pt" else en}</b></sub></td>'
-        f'<td>{skills(ids, alt)}</td></tr>'
-        for pt, en, ids, alt in STACK) + "\n</table>"
-    cards = [f'<a href="{GH}/{r["name"]}">'
-             f'{pic("assets/repo-" + r["name"].lower() + "-{t}" + s + ".svg", r["name"] + ": " + r["desc"][lang], width="49%")}</a>'
-             for r in REPOS]
-    rows = "\n".join(f'<p align="center">\n  {a}\n  {b}\n</p>' for a, b in zip(cards[::2], cards[1::2]))
+    rows = []
+    for pt, en, ids, alt, extra in STACK:
+        label = pt if lang == "pt" else en
+        cell = skills(ids, alt) + (f"<br><sub>{extra}</sub>" if extra else "")
+        rows.append(f'  <tr><td align="right"><b><sub>{label}</sub></b></td><td>{cell}</td></tr>')
+    stack = '<table align="center">\n' + "\n".join(rows) + "\n</table>"
 
     old = ROOT / c["file"]
     activity = "<!--START_SECTION:activity-->\n<!--END_SECTION:activity-->"
@@ -121,11 +129,6 @@ def build(lang: str) -> str:
 
 {stack}
 
-### {c['h_proj']}
-
-{rows}
-<p align="center"><sub>{c['proj_note']}</sub></p>
-
 ### {c['h_contrib']}
 
 <p align="center">
@@ -147,9 +150,14 @@ def build(lang: str) -> str:
 
 {activity}
 
-<p align="center">{div}</p>
+<br>
 
-<p align="center"><sub>{c['foot']} · <a href="{GH}">github.com/Victor-Novais</a></sub></p>
+<a href="{GH}">{pic("assets/footer-{t}" + s + ".svg", c['foot_alt'], width="100%")}</a>
+
+<p align="center">
+  {links}
+</p>
+<p align="center"><sub><a href="#">{c['top']}</a> · <a href="{GH}?tab=repositories">{c['repos']}</a></sub></p>
 """
 
 

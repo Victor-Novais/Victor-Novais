@@ -34,44 +34,6 @@ COPY = {
     },
 }
 
-REPOS = [
-    {
-        "name": "novais-boost",
-        "desc": {"pt": "Otimizador de Windows 11 com CLI e GUI. Cada ajuste é simulado antes, tem backup e pode ser revertido.",
-                 "en": "Windows 11 optimizer with CLI and GUI. Every tweak is simulated first, backed up and reversible."},
-        "chips": ["C#", ".NET", "CLI + GUI", "Testes"],
-    },
-    {
-        "name": "promo-api",
-        "desc": {"pt": "API com Clean Architecture e bounded contexts (Catalog, Copywriting, Distribution), copy por IA e envio idempotente.",
-                 "en": "Clean Architecture API with bounded contexts (Catalog, Copywriting, Distribution), AI copy and idempotent delivery."},
-        "chips": ["NestJS", "TypeScript", "DDD"],
-    },
-    {
-        "name": "ASCEND-BACK-END",
-        "desc": {"pt": "API REST com autenticação JWT e controle de acesso por perfis (Admin, Avaliador, Cliente).",
-                 "en": "REST API with JWT auth and role-based access control (Admin, Reviewer, Client)."},
-        "chips": ["NestJS", "Prisma", "PostgreSQL"],
-    },
-    {
-        "name": "Portfolio-Victor-Novais",
-        "desc": {"pt": "SPA em React com pré-render próprio (SSR para HTML estático), testes E2E e migração de CRA para Vite.",
-                 "en": "React SPA with custom pre-rendering (SSR to static HTML), E2E tests and a CRA to Vite migration."},
-        "chips": ["React", "Vite", "TypeScript", "Playwright"],
-    },
-    {
-        "name": "gestao-florestal-api",
-        "desc": {"pt": "Sistema de gestão florestal full stack: API em Java e front-end em Angular 21.",
-                 "en": "Full stack forest management system: Java API and an Angular 21 front end."},
-        "chips": ["Java", "Angular", "TypeScript"],
-    },
-    {
-        "name": "cepro-frontend",
-        "desc": {"pt": "Plataforma de vagas de estágio da UCSal, do protótipo no Figma ao front-end em React.",
-                 "en": "UCSal's internship platform, from the Figma prototype to a React front end."},
-        "chips": ["React", "TypeScript", "Vite", "Figma"],
-    },
-]
 
 LINKS = [  # (file id, label)
     ("github", "GitHub"),
@@ -180,30 +142,48 @@ def chips_svg(t: dict, chips: list[str], x: float, y: float, fs: float = 14) -> 
     return "".join(out)
 
 
-# --------------------------------------------------------------------------- repo cards
-def repo_card(theme: str, lang: str, repo: dict) -> str:
-    t = THEMES[theme]
-    W, H = 600, 262
-    owner = "Victor-Novais /"
-    desc_lines = textwrap.wrap(repo["desc"][lang], 54)[:3]
-    sans_text = "".join(desc_lines)
-    mono_text = owner + repo["name"] + "".join(repo["chips"]) + "↗"
-    css = fonts_css(sans_text, mono_text) + f".sans{{font-family:{SANS}}}.mono{{font-family:{MONO}}}"
-    body = [
-        f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="21" fill="{t["surface"]}" '
-        f'stroke="{t["line"]}" stroke-width="2"/>',
-        f'<rect x="32" y="34" width="12" height="12" rx="2" fill="{t["go"]}"/>',
-        f'<text class="mono" x="56" y="45" font-size="15" fill="{t["faint"]}">{esc(owner)}</text>',
-        f'<text class="mono" x="32" y="84" font-size="24" font-weight="700" fill="{t["ink"]}">'
-        f'{esc(repo["name"])}</text>',
-        f'<text class="mono" x="{W - 52}" y="48" font-size="22" fill="{t["faint"]}">↗</text>',
-    ]
-    y = 122
-    for line in desc_lines:
-        body.append(f'<text class="sans" x="32" y="{y}" font-size="19" fill="{t["muted"]}">{esc(line)}</text>')
-        y += 26
-    body.append(chips_svg(t, repo["chips"], 32, H - 52))
-    return svg_doc(W, H, f"{repo['name']}: {repo['desc'][lang]}", css, "".join(body))
+# --------------------------------------------------------------------------- footer
+FOOTER = {
+    "pt": {"cmd": "victor@novais:~$ exit", "title": "Obrigado pela visita.",
+           "line": "Aberto a conversas sobre código, open source e novas oportunidades.",
+           "meta": "Salvador, BA  ·  github.com/Victor-Novais"},
+    "en": {"cmd": "victor@novais:~$ exit", "title": "Thanks for stopping by.",
+           "line": "Open to conversations about code, open source and new opportunities.",
+           "meta": "Salvador, Brazil  ·  github.com/Victor-Novais"},
+}
+
+
+def footer(theme: str, lang: str) -> str:
+    """Closing card that mirrors the header: furrows on top, small N, sign-off."""
+    t, c = THEMES[theme], FOOTER[lang]
+    W, H = 1200, 250
+    css = fonts_css(c["title"] + c["line"], c["cmd"] + c["meta"] + "█") + PIXEL_CSS + FADE_CSS + (
+        f".sans{{font-family:{SANS}}}.mono{{font-family:{MONO}}}")
+    body = [f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="24" fill="{t["bg"]}" '
+            f'stroke="{t["line"]}" stroke-width="2"/>']
+    # Furrows mirrored from the header: green is dense on the left and fades out.
+    rnd = random.Random(11)
+    step, size = 14, 9
+    n = (W - 2 * 72) // step + 1
+    for row, y in enumerate((34, 50)):
+        for i in range(n):
+            p = (1 - i / n) ** 2.2 * 0.85
+            green = rnd.random() < p
+            fill = t["go"] if green else t["line"]
+            op = 1 if green else (0.55 + 0.45 * rnd.random())
+            body.append(f'<rect class="px" x="{72 + i * step}" y="{y}" width="{size}" height="{size}" rx="1.6" '
+                        f'fill="{fill}" opacity="{op:.2f}" style="animation-delay:{(n - i) * 0.012 + row * 0.08:.2f}s"/>')
+    body.append(pixel_n(72, 98, 24, ink=t["ink"], go=t["go"], delay0=0.3, stagger=0.05))
+    x = 228
+    body.append(f'<text class="mono up" x="{x}" y="114" font-size="17" fill="{t["faint"]}" '
+                f'style="animation-delay:.2s">{esc(c["cmd"])}<tspan class="cur" fill="{t["go"]}"> █</tspan></text>')
+    body.append(f'<text class="sans up" x="{x - 2}" y="164" font-size="46" font-weight="700" letter-spacing="-1.2" '
+                f'fill="{t["ink"]}" style="animation-delay:.35s">{esc(c["title"])}</text>')
+    body.append(f'<text class="sans up" x="{x}" y="200" font-size="21" fill="{t["muted"]}" '
+                f'style="animation-delay:.5s">{esc(c["line"])}</text>')
+    body.append(f'<text class="mono up" x="{W - 72}" y="114" text-anchor="end" font-size="15" fill="{t["faint"]}" '
+                f'style="animation-delay:.2s">{esc(c["meta"])}</text>')
+    return svg_doc(W, H, f'{c["title"]} {c["line"]}', css, "".join(body))
 
 
 def main() -> None:
@@ -216,8 +196,7 @@ def main() -> None:
         for lang in LANGS:
             sfx = "" if lang == "pt" else "-en"
             write(f"header-{theme}{sfx}.svg", header(theme, lang))
-            for repo in REPOS:
-                write(f"repo-{repo['name'].lower()}-{theme}{sfx}.svg", repo_card(theme, lang, repo))
+            write(f"footer-{theme}{sfx}.svg", footer(theme, lang))
 
 
 if __name__ == "__main__":

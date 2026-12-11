@@ -5,6 +5,9 @@ name: Metrics
 on:
   schedule: [{ cron: "15 6 * * *" }]   # 03:15 em Salvador
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/metrics.yml"]
 permissions:
   contents: write
 concurrency: { group: profile-commits, cancel-in-progress: false }
@@ -27,7 +30,7 @@ jobs:
           config_display: large
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
-          token: ${{ secrets.METRICS_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_message: "chore(metrics): update ${{ matrix.theme }} [skip ci]"
           base: ""
           config_timezone: America/Bahia
@@ -48,7 +51,7 @@ jobs:
           plugin_languages_limit: 6
           plugin_languages_ignored: html, css, scss, dockerfile, shell, powershell, batchfile
           plugin_languages_colors: "0:${{ matrix.go }}, 1:${{ matrix.go_text }}, 2:${{ matrix.ink }}, 3:${{ matrix.muted }}, 4:${{ matrix.line }}, 5:${{ matrix.faint }}"
-          token: ${{ secrets.METRICS_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_message: "chore(metrics): update ${{ matrix.theme }} [skip ci]"
           base: ""
           config_timezone: America/Bahia
@@ -69,7 +72,7 @@ jobs:
           plugin_habits_days: 30
           plugin_habits_from: 200
           plugin_habits_facts: no
-          token: ${{ secrets.METRICS_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_message: "chore(metrics): update ${{ matrix.theme }} [skip ci]"
           base: ""
           config_timezone: America/Bahia
@@ -90,7 +93,7 @@ jobs:
           plugin_achievements_threshold: B
           plugin_achievements_secrets: no
           plugin_achievements_limit: 8
-          token: ${{ secrets.METRICS_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || github.token }}
           committer_message: "chore(metrics): update ${{ matrix.theme }} [skip ci]"
           base: ""
           config_timezone: America/Bahia

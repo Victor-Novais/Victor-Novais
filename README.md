@@ -21,27 +21,14 @@ Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa 
 ### Stack
 
 <table align="center">
-  <tr><td align="right"><sub><b>LINGUAGENS</b></sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,java,cs&theme=dark"><img alt="TypeScript, JavaScript, Java, C#" src="https://skillicons.dev/icons?i=ts,js,java,cs&theme=light" height="40"></picture></td></tr>
-  <tr><td align="right"><sub><b>FRONT-END</b></sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,angular,vite,tailwind,html,css&theme=dark"><img alt="React, Angular, Vite, Tailwind, HTML, CSS" src="https://skillicons.dev/icons?i=react,angular,vite,tailwind,html,css&theme=light" height="40"></picture></td></tr>
-  <tr><td align="right"><sub><b>BACK-END</b></sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs,nestjs,dotnet&theme=dark"><img alt="Node.js, NestJS, .NET" src="https://skillicons.dev/icons?i=nodejs,nestjs,dotnet&theme=light" height="40"></picture></td></tr>
-  <tr><td align="right"><sub><b>DADOS & FERRAMENTAS</b></sub></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres,prisma,supabase,docker,git,linux,figma,vercel&theme=dark"><img alt="PostgreSQL, Prisma, Supabase, Docker, Git, Linux, Figma, Vercel" src="https://skillicons.dev/icons?i=postgres,prisma,supabase,docker,git,linux,figma,vercel&theme=light" height="40"></picture></td></tr>
+  <tr><td align="right"><b><sub>Linguagens</sub></b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java,ts,js,cs,html,css&theme=dark"><img alt="Java, TypeScript, JavaScript, C#, HTML, CSS" src="https://skillicons.dev/icons?i=java,ts,js,cs,html,css&theme=light" height="36"></picture></td></tr>
+  <tr><td align="right"><b><sub>Back-end</sub></b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=spring,nodejs,nestjs,express,dotnet&theme=dark"><img alt="Spring Boot, Node.js, NestJS, Express, .NET" src="https://skillicons.dev/icons?i=spring,nodejs,nestjs,express,dotnet&theme=light" height="36"></picture><br><sub>Spring Security · Spring Data JPA · Lombok · JWT · Passport · BullMQ · OpenAPI</sub></td></tr>
+  <tr><td align="right"><b><sub>Front-end</sub></b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,nextjs,angular,vite,tailwind,materialui&theme=dark"><img alt="React, Next.js, Angular, Vite, Tailwind CSS, Material UI" src="https://skillicons.dev/icons?i=react,nextjs,angular,vite,tailwind,materialui&theme=light" height="36"></picture><br><sub>shadcn/ui · Radix UI · TanStack Query · React Hook Form · Zod · Framer Motion · Angular Material</sub></td></tr>
+  <tr><td align="right"><b><sub>Dados</sub></b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres,mongodb,redis,prisma,hibernate,supabase&theme=dark"><img alt="PostgreSQL, MongoDB, Redis, Prisma, Hibernate, Supabase" src="https://skillicons.dev/icons?i=postgres,mongodb,redis,prisma,hibernate,supabase&theme=light" height="36"></picture><br><sub>Flyway · Knex · Mongoose</sub></td></tr>
+  <tr><td align="right"><b><sub>Testes</sub></b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=jest,vitest&theme=dark"><img alt="Jest, Vitest" src="https://skillicons.dev/icons?i=jest,vitest&theme=light" height="36"></picture><br><sub>JUnit 5 · Testcontainers · Playwright · Testing Library · Supertest</sub></td></tr>
+  <tr><td align="right"><b><sub>DevOps & ferramentas</sub></b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker,git,github,githubactions,maven,vscode,figma,vercel,electron&theme=dark"><img alt="Docker, Git, GitHub, GitHub Actions, Maven, VS Code, Figma, Vercel, Electron" src="https://skillicons.dev/icons?i=docker,git,github,githubactions,maven,vscode,figma,vercel,electron&theme=light" height="36"></picture></td></tr>
+  <tr><td align="right"><b><sub>Sistemas</sub></b></td><td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=linux,windows,apple&theme=dark"><img alt="Linux, Windows, macOS" src="https://skillicons.dev/icons?i=linux,windows,apple&theme=light" height="36"></picture></td></tr>
 </table>
-
-### Projetos em destaque
-
-<p align="center">
-  <a href="https://github.com/Victor-Novais/novais-boost"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-novais-boost-dark.svg"><img alt="novais-boost: Otimizador de Windows 11 com CLI e GUI. Cada ajuste é simulado antes, tem backup e pode ser revertido." src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-novais-boost-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Victor-Novais/promo-api"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-promo-api-dark.svg"><img alt="promo-api: API com Clean Architecture e bounded contexts (Catalog, Copywriting, Distribution), copy por IA e envio idempotente." src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-promo-api-light.svg" width="49%"></picture></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Victor-Novais/ASCEND-BACK-END"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-ascend-back-end-dark.svg"><img alt="ASCEND-BACK-END: API REST com autenticação JWT e controle de acesso por perfis (Admin, Avaliador, Cliente)." src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-ascend-back-end-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Victor-Novais/Portfolio-Victor-Novais"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-portfolio-victor-novais-dark.svg"><img alt="Portfolio-Victor-Novais: SPA em React com pré-render próprio (SSR para HTML estático), testes E2E e migração de CRA para Vite." src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-portfolio-victor-novais-light.svg" width="49%"></picture></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Victor-Novais/gestao-florestal-api"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-gestao-florestal-api-dark.svg"><img alt="gestao-florestal-api: Sistema de gestão florestal full stack: API em Java e front-end em Angular 21." src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-gestao-florestal-api-light.svg" width="49%"></picture></a>
-  <a href="https://github.com/Victor-Novais/cepro-frontend"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-cepro-frontend-dark.svg"><img alt="cepro-frontend: Plataforma de vagas de estágio da UCSal, do protótipo no Figma ao front-end em React." src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/repo-cepro-frontend-light.svg" width="49%"></picture></a>
-</p>
-<p align="center"><sub><a href="https://github.com/Victor-Novais?tab=repositories">Ver todos os repositórios →</a></sub></p>
 
 ### Contribuições
 
@@ -65,6 +52,13 @@ Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa 
 <!--START_SECTION:activity-->
 <!--END_SECTION:activity-->
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/divider-dark.svg"><img alt="" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/divider-light.svg" width="100%"></picture></p>
+<br>
 
-<p align="center"><sub>Salvador, BA · <a href="https://github.com/Victor-Novais">github.com/Victor-Novais</a></sub></p>
+<a href="https://github.com/Victor-Novais"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/footer-dark.svg"><img alt="Obrigado pela visita. Aberto a conversas sobre código, open source e novas oportunidades." src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/footer-light.svg" width="100%"></picture></a>
+
+<p align="center">
+  <a href="https://github.com/Victor-Novais"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/link-github-dark.svg"><img alt="GitHub" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/link-github-light.svg" height="34"></picture></a>
+  <a href="https://www.linkedin.com/in/victor-novais-/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/link-linkedin-dark.svg"><img alt="LinkedIn" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/link-linkedin-light.svg" height="34"></picture></a>
+  <a href="mailto:dev.victornovais@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/link-email-dark.svg"><img alt="E-mail" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/assets/link-email-light.svg" height="34"></picture></a>
+</p>
+<p align="center"><sub><a href="#">↑ voltar ao topo</a> · <a href="https://github.com/Victor-Novais?tab=repositories">Repositórios</a></sub></p>
