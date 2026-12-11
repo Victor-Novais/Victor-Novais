@@ -123,23 +123,26 @@ def pixel_n(x: float, y: float, step: float, *, cls: str = "px", delay0: float =
     d = delay0 + (len(N_PIXELS) + 1) * stagger
     parts.append(f'<rect class="{cls} go" x="{x + c * step:.2f}" y="{y + r * step:.2f}" '
                  f'width="{size:.2f}" height="{size:.2f}" rx="{rx:.2f}" fill="{go}" '
-                 f'style="animation-delay:{d:.2f}s,{d + 0.8:.2f}s"/>')
+                 f'style="animation-delay:{d:.2f}s"/>')
     return "".join(parts)
 
 
+CYCLE = 10  # seconds: build up, hold, fade out, repeat
+
 PIXEL_CSS = (
-    # Entrances: strong ease-out, never from (near) zero scale.
-    ".px{transform-box:fill-box;transform-origin:center;"
-    "animation:pop .55s cubic-bezier(.23,1,.32,1) both}"
-    # The green pixel pulses a few times, then rests (the cursor is the only endless loop).
-    ".px.go{animation:pop .55s cubic-bezier(.23,1,.32,1) both,pulse 3.2s ease-in-out 3}"
-    "@keyframes pop{from{opacity:0;transform:scale(.6)}}"
-    "@keyframes pulse{50%{opacity:.8}}"
-    # Terminal output: lines print one after another.
-    ".line{animation:line .4s cubic-bezier(.23,1,.32,1) both}"
-    "@keyframes line{from{opacity:0;transform:translateY(4px)}}"
-    # Reduced motion: keep a short fade, drop movement and loops.
-    "@media (prefers-reduced-motion:reduce){.px,.px.go,.up,.line{animation:fade .2s ease both!important}"
+    # Looping sequence. Every element runs the same 10s cycle shifted by its own
+    # animation-delay, so the stagger repeats: pieces pop in one by one, hold,
+    # then leave in the same order. Strong ease-out, never from (near) zero scale.
+    f".px{{transform-box:fill-box;transform-origin:center;"
+    f"animation:pop {CYCLE}s cubic-bezier(.23,1,.32,1) infinite both}}"
+    "@keyframes pop{0%{opacity:0;transform:scale(.6)}5%,84%{opacity:1;transform:scale(1)}"
+    "92%,100%{opacity:0;transform:scale(.9)}}"
+    # Terminal output: lines print one after another, then clear.
+    f".line{{animation:line {CYCLE}s cubic-bezier(.23,1,.32,1) infinite both}}"
+    "@keyframes line{0%{opacity:0;transform:translateY(4px)}4%,84%{opacity:1;transform:translateY(0)}"
+    "92%,100%{opacity:0;transform:translateY(-2px)}}"
+    # Reduced motion: one short fade, no movement, no loops.
+    "@media (prefers-reduced-motion:reduce){.px,.up,.line{animation:fade .2s ease both!important}"
     ".cur{animation:none!important}}"
     "@keyframes fade{from{opacity:0}}"
 )

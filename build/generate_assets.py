@@ -12,7 +12,7 @@ import random
 import re
 import textwrap
 
-from common import (MONO, PIXEL_CSS, ROOT, SANS, THEMES, esc, fonts_css, mono_width,
+from common import (CYCLE, MONO, PIXEL_CSS, ROOT, SANS, THEMES, esc, fonts_css, mono_width,
                     pixel_n, svg_doc)
 
 OUT = ROOT / "assets"
@@ -49,8 +49,9 @@ def icon_path(name: str) -> str:
     svg = (ROOT / "build" / "icons" / f"{name}.svg").read_text()
     return re.search(r' d="([^"]+)"', svg).group(1)
 
-FADE_CSS = (".up{animation:up .6s cubic-bezier(.23,1,.32,1) both}"
-            "@keyframes up{from{opacity:0;transform:translateY(8px)}}"
+FADE_CSS = (f".up{{animation:up {CYCLE}s cubic-bezier(.23,1,.32,1) infinite both}}"
+            "@keyframes up{0%{opacity:0;transform:translateY(8px)}6%,84%{opacity:1;transform:translateY(0)}"
+            "92%,100%{opacity:0;transform:translateY(-4px)}}"
             ".cur{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}")
 
 
@@ -171,8 +172,8 @@ FOOTER = {
 
 
 def footer(theme: str, lang: str) -> str:
-    """Closing card that mirrors the header. Static on purpose: README images load with
-    the page, so an entrance down here would finish before anyone scrolls to it."""
+    """Closing card that mirrors the header. Its sequence loops, so it plays whenever
+    someone scrolls down to it."""
     t, c = THEMES[theme], FOOTER[lang]
     W, H = 1200, 250
     css = fonts_css(c["title"] + c["line"], c["cmd"] + c["meta"] + "█") + PIXEL_CSS + FADE_CSS + (
@@ -189,17 +190,17 @@ def footer(theme: str, lang: str) -> str:
             green = rnd.random() < p
             fill = t["go"] if green else t["line"]
             op = 1 if green else (0.55 + 0.45 * rnd.random())
-            body.append(f'<rect x="{72 + i * step}" y="{y}" width="{size}" height="{size}" rx="1.6" '
-                        f'fill="{fill}" opacity="{op:.2f}"/>')
-    body.append(pixel_n(72, 98, 24, cls="still", ink=t["ink"], go=t["go"]))
+            body.append(f'<rect class="px" x="{72 + i * step}" y="{y}" width="{size}" height="{size}" rx="1.6" '
+                        f'fill="{fill}" opacity="{op:.2f}" style="animation-delay:{(n - i) * 0.012 + row * 0.08:.2f}s"/>')
+    body.append(pixel_n(72, 98, 24, ink=t["ink"], go=t["go"], delay0=0.3, stagger=0.05))
     x = 228
-    body.append(f'<text class="mono" x="{x}" y="114" font-size="17" fill="{t["faint"]}" '
+    body.append(f'<text class="mono up" style="animation-delay:.2s" x="{x}" y="114" font-size="17" fill="{t["faint"]}" '
                 f'>{esc(c["cmd"])}<tspan class="cur" fill="{t["go"]}"> █</tspan></text>')
-    body.append(f'<text class="sans" x="{x - 2}" y="164" font-size="46" font-weight="700" letter-spacing="-1.2" '
+    body.append(f'<text class="sans up" style="animation-delay:.35s" x="{x - 2}" y="164" font-size="46" font-weight="700" letter-spacing="-1.2" '
                 f'fill="{t["ink"]}">{esc(c["title"])}</text>')
-    body.append(f'<text class="sans" x="{x}" y="200" font-size="21" fill="{t["muted"]}" '
+    body.append(f'<text class="sans up" style="animation-delay:.5s" x="{x}" y="200" font-size="21" fill="{t["muted"]}" '
                 f'>{esc(c["line"])}</text>')
-    body.append(f'<text class="mono" x="{W - 72}" y="114" text-anchor="end" font-size="15" fill="{t["faint"]}" '
+    body.append(f'<text class="mono up" style="animation-delay:.2s" x="{W - 72}" y="114" text-anchor="end" font-size="15" fill="{t["faint"]}" '
                 f'>{esc(c["meta"])}</text>')
     return svg_doc(W, H, f'{c["title"]} {c["line"]}', css, "".join(body))
 

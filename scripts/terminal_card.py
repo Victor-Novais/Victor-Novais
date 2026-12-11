@@ -236,7 +236,7 @@ def render(theme: str, lang: str, data: dict, today: dt.date) -> str:
     c, r = N_GO
     pix.append(f'<rect class="px go" x="{nx + c * step}" y="{ny + r * step}" width="{step * .9:.1f}" '
                f'height="{step * .9:.1f}" rx="{step * .11:.1f}" fill="{t["go"]}" '
-               f'style="animation-delay:1s,1.8s"/>')
+               f'style="animation-delay:1s"/>')
     # palette strip under the N (neofetch color blocks)
     sw = [t["ink"], t["muted"], t["faint"], t["line"], t["go_text"], t["go"]]
     for i, col in enumerate(sw):
