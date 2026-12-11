@@ -47,7 +47,8 @@ T = {
 Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa experiência tanto para quem usa quanto para quem mantém. Minha base vem da Engenharia de Software na UCSal e da formação Full Stack da Cubos Academy.""",
         term_alt="Card estilo terminal com sistema, formação, stack, práticas e números do GitHub, atualizado todo dia",
         h_stack="Stack",
-        h_contrib="Contribuições",
+        h_contrib="Contribuições", h_ach="Conquistas",
+        ach_alt="Conquistas no GitHub calculadas pelo metrics, com nível de cada uma",
         iso_alt="Calendário isométrico de contribuições do último ano, com streak atual, melhor streak e média por dia",
         foot_alt="Obrigado pela visita. Aberto a conversas sobre código, open source e novas oportunidades.",
         top="↑ voltar ao topo", repos="Repositórios",
@@ -62,7 +63,8 @@ Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa 
 I care about architecture (Clean Architecture, DDD), tested code and a good experience both for users and for whoever maintains it. My background is Software Engineering at UCSal and the Full Stack program at Cubos Academy.""",
         term_alt="Terminal-style card with OS, education, stack, practices and GitHub numbers, updated daily",
         h_stack="Stack",
-        h_contrib="Contributions",
+        h_contrib="Contributions", h_ach="Achievements",
+        ach_alt="GitHub achievements computed by metrics, with the rank of each one",
         iso_alt="Isometric contribution calendar for the last year, with current streak, best streak and daily average",
         foot_alt="Thanks for stopping by. Open to conversations about code, open source and new opportunities.",
         top="↑ back to top", repos="Repositories",
@@ -115,7 +117,13 @@ def build(lang: str) -> str:
 ### {c['h_contrib']}
 
 <p align="center">
-  <img alt="{c['iso_alt']}" src="{RAW}/generated/isocalendar.svg" width="100%">
+  {pic("generated/isocalendar-{t}.svg", c['iso_alt'], width="100%")}
+</p>
+
+### {c['h_ach']}
+
+<p align="center">
+  {pic("generated/achievements-{t}.svg", c['ach_alt'], width="100%")}
 </p>
 
 <br>

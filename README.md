@@ -27,7 +27,13 @@ Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa 
 ### Contribuições
 
 <p align="center">
-  <img alt="Calendário isométrico de contribuições do último ano, com streak atual, melhor streak e média por dia" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/isocalendar.svg" width="100%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/isocalendar-dark.svg"><img alt="Calendário isométrico de contribuições do último ano, com streak atual, melhor streak e média por dia" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/isocalendar-light.svg" width="100%"></picture>
+</p>
+
+### Conquistas
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/achievements-dark.svg"><img alt="Conquistas no GitHub calculadas pelo metrics, com nível de cada uma" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/achievements-light.svg" width="100%"></picture>
 </p>
 
 <br>

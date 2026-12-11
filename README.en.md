@@ -27,7 +27,13 @@ I care about architecture (Clean Architecture, DDD), tested code and a good expe
 ### Contributions
 
 <p align="center">
-  <img alt="Isometric contribution calendar for the last year, with current streak, best streak and daily average" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/isocalendar.svg" width="100%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/isocalendar-dark.svg"><img alt="Isometric contribution calendar for the last year, with current streak, best streak and daily average" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/isocalendar-light.svg" width="100%"></picture>
+</p>
+
+### Achievements
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/achievements-dark.svg"><img alt="GitHub achievements computed by metrics, with the rank of each one" src="https://raw.githubusercontent.com/Victor-Novais/Victor-Novais/main/generated/achievements-light.svg" width="100%"></picture>
 </p>
 
 <br>

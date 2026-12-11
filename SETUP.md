@@ -11,7 +11,7 @@
 | Workflow | Quando roda | Gera |
 |---|---|---|
 | `terminal-card.yml` | todo dia 03:30 e quando `scripts/` muda | `generated/terminal-*.svg` |
-| `metrics.yml` | todo dia 03:15 e quando o próprio arquivo muda | `generated/isocalendar.svg` |
+| `metrics.yml` | todo dia 03:15 e quando ele ou `scripts/theme_metrics.py` mudam | `generated/raw/*.svg` (metrics) → `generated/{isocalendar,achievements}-{light,dark}.svg` (identidade do site) |
 
 ## Editar
 - Header, botões e cards de projeto: `build/generate_assets.py` → `python3 build/generate_assets.py`
