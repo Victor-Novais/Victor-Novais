@@ -2,8 +2,6 @@
 
     python3 build/generate_readme.py
 
-Keeps the activity block (written by the Recent activity workflow) when it
-already exists, so regenerating never wipes it.
 """
 from __future__ import annotations
 
@@ -51,9 +49,6 @@ Me importo com arquitetura (Clean Architecture, DDD), código testado e uma boa 
         h_stack="Stack",
         h_contrib="Contribuições",
         iso_alt="Calendário isométrico de contribuições do último ano, com streak atual, melhor streak e média por dia",
-        lang_alt="Linguagens mais usadas", habits_alt="Hábitos de código: horários e dias da semana com mais commits",
-        ach="Conquistas no GitHub", ach_alt="Conquistas no GitHub",
-        h_activity="Atividade recente",
         foot_alt="Obrigado pela visita. Aberto a conversas sobre código, open source e novas oportunidades.",
         top="↑ voltar ao topo", repos="Repositórios",
     ),
@@ -69,16 +64,10 @@ I care about architecture (Clean Architecture, DDD), tested code and a good expe
         h_stack="Stack",
         h_contrib="Contributions",
         iso_alt="Isometric contribution calendar for the last year, with current streak, best streak and daily average",
-        lang_alt="Most used languages", habits_alt="Coding habits: hours and weekdays with the most commits",
-        ach="GitHub achievements", ach_alt="GitHub achievements",
-        h_activity="Recent activity",
         foot_alt="Thanks for stopping by. Open to conversations about code, open source and new opportunities.",
         top="↑ back to top", repos="Repositories",
     ),
 }
-
-ACT_RE = re.compile(r"<!--START_SECTION:activity-->.*?<!--END_SECTION:activity-->", re.S)
-
 
 def pic(path: str, alt: str, width: str | None = None, height: int | None = None) -> str:
     attrs = (f' width="{width}"' if width else "") + (f' height="{height}"' if height else "")
@@ -87,9 +76,10 @@ def pic(path: str, alt: str, width: str | None = None, height: int | None = None
 
 
 def skills(ids: str, alt: str) -> str:
-    u = f"https://skillicons.dev/icons?i={ids}&theme={{t}}"
+    # Commas must be encoded: inside srcset a bare comma separates image candidates.
+    u = f"https://skillicons.dev/icons?i={ids.replace(',', '%2C')}&perline=13&theme={{t}}"
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{u.format(t="dark")}">'
-            f'<img alt="{alt}" src="{u.format(t="light")}" height="36"></picture>')
+            f'<img alt="{alt}" src="{u.format(t="light")}"></picture>')
 
 
 def build(lang: str) -> str:
@@ -97,17 +87,10 @@ def build(lang: str) -> str:
     s = c["sfx"]
     links = "\n  ".join(f'<a href="{LINK_URLS[i]}">{pic("assets/link-" + i + "-{t}.svg", label, height=34)}</a>'
                         for i, label in LINKS)
-    rows = []
-    for pt, en, ids, alt, extra in STACK:
-        label = pt if lang == "pt" else en
-        cell = skills(ids, alt) + (f"<br><sub>{extra}</sub>" if extra else "")
-        rows.append(f'  <tr><td align="right"><b><sub>{label}</sub></b></td><td>{cell}</td></tr>')
-    stack = '<table align="center">\n' + "\n".join(rows) + "\n</table>"
+    ids = ",".join(g[2] for g in STACK)
+    alt = ", ".join(g[3] for g in STACK)
+    stack = f'<p align="center">\n  {skills(ids, alt)}\n</p>'
 
-    old = ROOT / c["file"]
-    activity = "<!--START_SECTION:activity-->\n<!--END_SECTION:activity-->"
-    if old.exists() and (m := ACT_RE.search(old.read_text())):
-        activity = m.group(0)
 
     return f"""<div align="right"><sub>{c['lang']}</sub></div>
 
@@ -132,23 +115,8 @@ def build(lang: str) -> str:
 ### {c['h_contrib']}
 
 <p align="center">
-  {pic("generated/isocalendar-{t}.svg", c['iso_alt'], width="100%")}
+  <img alt="{c['iso_alt']}" src="{RAW}/generated/isocalendar.svg" width="100%">
 </p>
-
-<p align="center">
-  {pic("generated/languages-{t}.svg", c['lang_alt'], width="49%")}
-  {pic("generated/habits-{t}.svg", c['habits_alt'], width="49%")}
-</p>
-
-<details>
-  <summary><b>{c['ach']}</b></summary>
-  <br>
-  <p align="center">{pic("generated/achievements-{t}.svg", c['ach_alt'], width="70%")}</p>
-</details>
-
-### {c['h_activity']}
-
-{activity}
 
 <br>
 

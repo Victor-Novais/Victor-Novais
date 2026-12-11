@@ -9,6 +9,7 @@ because an SVG inside <img> cannot load external fonts.
 from __future__ import annotations
 
 import random
+import re
 import textwrap
 
 from common import (MONO, PIXEL_CSS, ROOT, SANS, THEMES, esc, fonts_css, mono_width,
@@ -40,6 +41,13 @@ LINKS = [  # (file id, label)
     ("linkedin", "LinkedIn"),
     ("email", "E-mail"),
 ]
+# Brand logos from simple-icons (CC0), kept in build/icons. None = use the theme ink.
+LINK_ICONS = {"github": ("github", None), "linkedin": ("linkedin", "#0A66C2"), "email": ("gmail", "#EA4335")}
+
+
+def icon_path(name: str) -> str:
+    svg = (ROOT / "build" / "icons" / f"{name}.svg").read_text()
+    return re.search(r' d="([^"]+)"', svg).group(1)
 
 FADE_CSS = (".up{animation:up .7s cubic-bezier(.22,1,.36,1) both}"
             "@keyframes up{from{opacity:0;transform:translateY(14px)}}"
@@ -110,21 +118,30 @@ def divider(theme: str) -> str:
 
 
 # --------------------------------------------------------------------------- pills
-def pill(theme: str, label: str, *, filled: bool = False) -> str:
+def pill(theme: str, label: str, *, icon: str | None = None, icon_color: str | None = None,
+         filled: bool = False) -> str:
     t = THEMES[theme]
-    fs, padx, H = 15, 20, 40
-    dot = 9
+    fs, padx, H = 15, 18, 40
+    ic = 20 if icon else 9
     text_w = mono_width(label, fs)
-    W = round(padx + dot + 10 + text_w + padx)
+    W = round(padx + ic + 10 + text_w + padx)
     css = fonts_css(mono_text=label) + f".mono{{font-family:{MONO}}}"
     bg = t["go"] if filled else t["bg"]
     stroke = t["go"] if filled else t["line"]
     fg = t["on_go"] if filled else t["ink"]
-    dot_fill = t["on_go"] if filled else t["go"]
+    if icon:
+        # LinkedIn blue is too dark on night; lighten it there.
+        color = icon_color or t["ink"]
+        if theme == "dark" and color == "#0A66C2":
+            color = "#4D9DE0"
+        mark = (f'<path transform="translate({padx} {(H - ic) / 2}) scale({ic / 24})" '
+                f'fill="{color}" d="{icon_path(icon)}"/>')
+    else:
+        mark = (f'<rect x="{padx}" y="{(H - ic) / 2}" width="{ic}" height="{ic}" rx="1.6" '
+                f'fill="{t["on_go"] if filled else t["go"]}"/>')
     body = (f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="{(H - 2) / 2}" fill="{bg}" '
-            f'stroke="{stroke}" stroke-width="1.5"/>'
-            f'<rect x="{padx}" y="{(H - dot) / 2}" width="{dot}" height="{dot}" rx="1.6" fill="{dot_fill}"/>'
-            f'<text class="mono" x="{padx + dot + 10}" y="{H / 2 + fs * 0.36:.1f}" font-size="{fs}" '
+            f'stroke="{stroke}" stroke-width="1.5"/>{mark}'
+            f'<text class="mono" x="{padx + ic + 10}" y="{H / 2 + fs * 0.36:.1f}" font-size="{fs}" '
             f'font-weight="{600 if filled else 500}" fill="{fg}">{esc(label)}</text>')
     return svg_doc(W, H, label, css, body)
 
@@ -192,7 +209,8 @@ def main() -> None:
     for theme in THEMES:
         write(f"divider-{theme}.svg", divider(theme))
         for _id, label in LINKS:
-            write(f"link-{_id}-{theme}.svg", pill(theme, label))
+            name, color = LINK_ICONS[_id]
+            write(f"link-{_id}-{theme}.svg", pill(theme, label, icon=name, icon_color=color))
         for lang in LANGS:
             sfx = "" if lang == "pt" else "-en"
             write(f"header-{theme}{sfx}.svg", header(theme, lang))
