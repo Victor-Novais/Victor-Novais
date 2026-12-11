@@ -75,6 +75,10 @@ def main() -> int:
         return 1
     for name in names:
         raw = (RAW / f"{name}.svg").read_text(encoding="utf-8")
+        if 'class="field error"' in raw:
+            # e.g. a plugin that needs the METRICS_TOKEN secret: keep the last good images
+            print(f"::warning::{name}: metrics rendered an error, keeping previous images")
+            continue
         for theme in THEMES:
             out = OUT / f"{name}-{theme}.svg"
             out.write_text(theme_svg(raw, theme), encoding="utf-8")
