@@ -128,12 +128,20 @@ def pixel_n(x: float, y: float, step: float, *, cls: str = "px", delay0: float =
 
 
 PIXEL_CSS = (
+    # Entrances: strong ease-out, never from (near) zero scale.
     ".px{transform-box:fill-box;transform-origin:center;"
-    "animation:pop .55s cubic-bezier(.22,1,.36,1) both}"
-    ".px.go{animation:pop .55s cubic-bezier(.22,1,.36,1) both,pulse 2.8s ease-in-out infinite}"
-    "@keyframes pop{from{opacity:0;transform:scale(.35)}}"
-    "@keyframes pulse{50%{opacity:.72}}"
-    "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+    "animation:pop .55s cubic-bezier(.23,1,.32,1) both}"
+    # The green pixel pulses a few times, then rests (the cursor is the only endless loop).
+    ".px.go{animation:pop .55s cubic-bezier(.23,1,.32,1) both,pulse 3.2s ease-in-out 3}"
+    "@keyframes pop{from{opacity:0;transform:scale(.6)}}"
+    "@keyframes pulse{50%{opacity:.8}}"
+    # Terminal output: lines print one after another.
+    ".line{animation:line .4s cubic-bezier(.23,1,.32,1) both}"
+    "@keyframes line{from{opacity:0;transform:translateY(4px)}}"
+    # Reduced motion: keep a short fade, drop movement and loops.
+    "@media (prefers-reduced-motion:reduce){.px,.px.go,.up,.line{animation:fade .2s ease both!important}"
+    ".cur{animation:none!important}}"
+    "@keyframes fade{from{opacity:0}}"
 )
 
 

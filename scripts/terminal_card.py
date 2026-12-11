@@ -222,7 +222,8 @@ def render(theme: str, lang: str, data: dict, today: dt.date) -> str:
             else:
                 w = ' font-weight="700"' if cls in ("go",) else ""
                 spans.append(f'<tspan fill="{colors[cls]}"{w}>{escape(s)}</tspan>')
-        text.append(f'<text x="{X0}" y="{y}" xml:space="preserve">{"".join(spans)}</text>')
+        text.append(f'<text class="line" x="{X0}" y="{y}" xml:space="preserve" '
+                    f'style="animation-delay:{0.3 + i * 0.045:.3f}s">{"".join(spans)}</text>')
 
     # Pixel N on the left, like the logo in neofetch
     step = 46
