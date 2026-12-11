@@ -1,7 +1,7 @@
 # Como publicar este perfil
 
 1. Crie (ou use) o repositório público **Victor-Novais/Victor-Novais** e envie esta pasta para a branch `main`.
-2. Crie um token clássico em GitHub → Settings → Developer settings → Personal access tokens **só com o escopo `read:user`** (ele é lido por código de terceiros, o metrics; os commits usam o token padrão do Actions).
+2. Crie um token clássico em GitHub → Settings → Developer settings → Personal access tokens **só com escopos de leitura: `read:user`, `read:org`, `read:packages`, `read:project` e `gist`** (ele é lido por código de terceiros, o metrics; os commits usam o token padrão do Actions).
    Salve como o secret **`METRICS_TOKEN`** em Settings → Secrets and variables → Actions do repositório.
 3. Em Actions, rode à mão (**Run workflow**): **Terminal card** e **Metrics**.
    Até isso acontecer, o calendário isométrico aparece quebrado e o card terminal mostra números de exemplo.

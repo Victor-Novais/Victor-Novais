@@ -1,7 +1,8 @@
 # Calendário isométrico + conquistas (lowlighter/metrics), na identidade do novais.dev.br.
 # 1. metrics gera os SVGs "crus" em generated/raw/ (layout e altura dele, sem CSS nosso)
 # 2. scripts/theme_metrics.py aplica cores e fonte do site e gera as versões claro/escuro
-# Token: secret METRICS_TOKEN (PAT clássico só com read:user); os commits usam o token padrão do Actions.
+# Token: secret METRICS_TOKEN (PAT clássico só de leitura: read:user, read:org, read:packages,
+# read:project, gist); os commits usam o token padrão do Actions.
 name: Metrics
 on:
   schedule: [{ cron: "15 6 * * *" }]   # 03:15 em Salvador
@@ -33,11 +34,11 @@ jobs:
         # The official plugin is broken: GitHub shut down the Projects (classic) API
         # and the "Manager" achievement still queries it (lowlighter/metrics#1706,
         # upstream unmaintained). This community fork switches it to projectsV2.
-        # Pinned to a commit so it can't change under us. METRICS_TOKEN only needs
-        # read:user here, so this code can read the profile but not write anything.
+        # Pinned to a commit so it can't change under us. METRICS_TOKEN needs only read
+        # scopes (read:user, read:org, read:packages, read:project, gist): no write access.
         uses: stalomeow/metrics@4fca5f91c5432c68955ea66a8fa7c6a51f58644e # projects-v2
         with:
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
+          token: ${{ secrets.METRICS_TOKEN }}   # sem fallback: o token do Actions não lê gists/projects
           filename: generated/raw/achievements.svg
           committer_message: "chore(metrics): update achievements [skip ci]"
           base: ""
