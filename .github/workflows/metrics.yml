@@ -30,7 +30,10 @@ jobs:
           plugin_isocalendar_duration: full-year
 
       - name: Achievements (raw)
-        uses: lowlighter/metrics@latest
+        # @master: the last release (@latest) only gets the GitHub totals it ranks
+        # achievements against by scraping github.com/search, which broke
+        # ("Failed to initiate total"). master asks the GraphQL search API first.
+        uses: lowlighter/metrics@master
         with:
           token: ${{ secrets.METRICS_TOKEN || github.token }}
           filename: generated/raw/achievements.svg
