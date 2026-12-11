@@ -48,6 +48,8 @@ jobs:
           plugin_achievements_threshold: C
           plugin_achievements_secrets: yes
           plugin_achievements_limit: 8
+          debug: yes   # log detalhado: mostra o motivo se alguma conquista falhar
+          use_prebuilt_image: no   # sem isso o fork baixa a imagem do lowlighter, que não tem a correção
 
       - uses: actions/checkout@v5
         with: { ref: main }
